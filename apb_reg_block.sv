@@ -48,21 +48,21 @@ class apb_reg_block extends uvm_reg_block;
         id.build();
         default_map.add_reg(id,'h0C,"RW");//can be RO too since no write can be done and here no backdoor since no hdl_path 
 
-        // ---------------- INT_STATUS 0x10 ----------------
+        // INT_STATUS 0x10 
         int_status = int_status_reg::type_id::create("int_status");
         int_status.configure(this,null,"");
         int_status.build();
         int_status.add_hdl_path_slice("int_status",0,2);
         default_map.add_reg(int_status,'h10,"RW");
 
-        // ---------------- INT_EN 0x14 ----------------
+        // INT_EN 0x14 
         int_en = int_en_reg::type_id::create("int_en");
         int_en.configure(this,null,"");
         int_en.build();
         int_en.add_hdl_path_slice("int_en",0,2);
         default_map.add_reg(int_en,'h14,"RW");
 
-        // ---------------- ERR_ADDR 0x18 ----------------
+        // ERR_ADDR 0x18 
         err_addr = err_addr_reg::type_id::create("err_addr");
         err_addr.configure(this,null,"");
         err_addr.build();
