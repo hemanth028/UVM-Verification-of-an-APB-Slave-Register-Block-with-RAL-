@@ -2,7 +2,7 @@
     
 A learning project. A UVM testbench, including a Register Abstraction Layer (RAL) model, that verifies a small register-based APB slave.
 
-Tools: QuestaSim 10.7c, UVM 1.2.
+
 
 ![Waveform from a simulation run]![alt text](<WhatsApp Image 2026-12-01 at 3.37.47 PM.jpeg>)
 
