@@ -4,7 +4,7 @@ A learning project. A UVM testbench, including a Register Abstraction Layer (RAL
 
 
 
-![Waveform from a simulation run]![alt text](<WhatsApp Image 2026-12-01 at 3.37.47 PM.jpeg>)
+<img width="1600" height="645" alt="image" src="https://github.com/user-attachments/assets/e4fa0672-9d3c-4364-910f-52251793af95" />
 
 ## What the project is
 
