@@ -38,11 +38,14 @@ A learning project. A UVM testbench, including a Register Abstraction Layer (RAL
 
 All runs used a fixed seed (`954395`) and finished with 0 `UVM_ERROR` and 0 `UVM_FATAL`.
 
-| Test | What it does | Result | Functional coverage |
-|---|---|---|---|
-| `apb_all` | directed sequences (no RAL) | PASSED, 119 checks | 93.45% |
-| `apb_ral_smoke` | front-door write/read through RAL | PASSED, 8 checks | 41.67% |
-| `apb_ral_hw_reset` | built-in `uvm_reg_hw_reset_seq` on all registers | PASSED, 14 checks | 45.83% |
-| `apb_ral_basic` | `set`/`update`/`mirror`, W1C, RC and RO behavior | PASSED, 27 checks | 76.19% |
+### APB Verification Test Results
+
+| Test Name | Description | Result | Checks | Functional Coverage |
+|:---|:---|:---:|---:|---:|
+| `apb_all` | Directed sequences (without RAL) | ✅ PASSED | 93.45% |
+| `apb_ral_smoke` | RAL front-door write/read operations | ✅ PASSED | 41.67% |
+| `apb_ral_hw_reset` | Built-in `uvm_reg_hw_reset_seq` on all registers | ✅ PASSED | 45.83% |
+| `apb_ral_basic` | RAL `set`, `update`, `mirror`, W1C, RC and RO behavior | ✅ PASSED | 76.19% |
+| `apb_ral_bitbash` | Built-in `uvm_reg_bit_bash_seq` on CTRL, DATA, INT_EN and ID registers (hardware-driven registers excluded) | ✅ PASSED | 64.88% |
 
 Coverage is per single test, not merged.
