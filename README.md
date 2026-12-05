@@ -41,7 +41,7 @@ All runs used a fixed seed (`954395`) and finished with 0 `UVM_ERROR` and 0 `UVM
 ### APB Verification Test Results
 
 | Test Name | Description | Result | Functional Coverage |
-|:---|:---|:---:|---:|---:|
+|:---|:---|:---:|---:|
 | `apb_all` | Directed sequences (without RAL) | ✅ PASSED | 93.45% |
 | `apb_ral_smoke` | RAL front-door write/read operations | ✅ PASSED | 41.67% |
 | `apb_ral_hw_reset` | Built-in `uvm_reg_hw_reset_seq` on all registers | ✅ PASSED | 45.83% |
