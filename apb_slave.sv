@@ -42,7 +42,7 @@ module apb_slave #(parameter int unsigned WAIT_STATES = 0,parameter int unsigned
     logic        err_evt;
     logic [1:0]  int_clr;
 
-    always_comb begin
+    always @ (*)begin
         case (paddr)
             ADDR_CTRL, ADDR_STATUS, ADDR_DATA, ADDR_ID,ADDR_INT_STATUS, ADDR_INT_EN, ADDR_ERR_ADDR : addr_valid = 1'b1;
             default : addr_valid = 1'b0;
@@ -56,7 +56,7 @@ module apb_slave #(parameter int unsigned WAIT_STATES = 0,parameter int unsigned
     assign pslverr = xfer_done & ~addr_valid;
     assign err_evt = pslverr;
 
-    always_ff @(posedge pclk or negedge presetn) begin
+    always @(posedge pclk or negedge presetn) begin
         if (!presetn)
             wait_cnt <= 4'd0;
         else if (psel && penable && !pready)
@@ -65,7 +65,7 @@ module apb_slave #(parameter int unsigned WAIT_STATES = 0,parameter int unsigned
             wait_cnt <= 4'd0;
     end
 
-    always_ff @(posedge pclk or negedge presetn) begin
+    always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin
             ctrl_en   <= 1'b0;
             ctrl_mode <= 2'b00;
@@ -88,7 +88,7 @@ module apb_slave #(parameter int unsigned WAIT_STATES = 0,parameter int unsigned
     assign start_op = wr_xfer && (paddr == ADDR_DATA) && ctrl_en && !st_busy;
     assign op_done_evt = st_busy && (op_cnt == 8'd0);
 
-    always_ff @(posedge pclk or negedge presetn) begin
+    always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin
             st_busy <= 1'b0;
             st_done <= 1'b0;
@@ -110,13 +110,13 @@ module apb_slave #(parameter int unsigned WAIT_STATES = 0,parameter int unsigned
     end
     assign int_clr = (wr_xfer && (paddr == ADDR_INT_STATUS)) ? pwdata[1:0] : 2'b00;
 
-    always_ff @(posedge pclk or negedge presetn) begin
+    always @(posedge pclk or negedge presetn) begin
         if (!presetn)
             int_status <= 2'b00;
         else
             int_status <= (int_status & ~int_clr) | {err_evt, op_done_evt};
     end
-    always_ff @(posedge pclk or negedge presetn) begin
+    always @(posedge pclk or negedge presetn) begin
         if (!presetn)
             err_addr <= 8'h00;
         else if (err_evt)
@@ -124,7 +124,7 @@ module apb_slave #(parameter int unsigned WAIT_STATES = 0,parameter int unsigned
         else if (rd_xfer && (paddr == ADDR_ERR_ADDR))
             err_addr <= 8'h00;
     end
-    always_comb begin
+    always @ (*) begin
         prdata = 32'h0;
         if (psel && !pwrite) begin
             case (paddr)
