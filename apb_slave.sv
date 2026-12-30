@@ -13,14 +13,14 @@ module apb_slave #(parameter int unsigned WAIT_STATES = 0,parameter int unsigned
 );
 
     // Address map
-    localparam logic [31:0] ADDR_CTRL       = 32'h0000_0000;
-    localparam logic [31:0] ADDR_STATUS     = 32'h0000_0004;
-    localparam logic [31:0] ADDR_DATA       = 32'h0000_0008;
-    localparam logic [31:0] ADDR_ID         = 32'h0000_000C;
-    localparam logic [31:0] ADDR_INT_STATUS = 32'h0000_0010;
-    localparam logic [31:0] ADDR_INT_EN     = 32'h0000_0014;
-    localparam logic [31:0] ADDR_ERR_ADDR   = 32'h0000_0018;
-    localparam logic [31:0] ID_VALUE        = 32'h0000_AB01;
+    localparam logic [31:0] ADDR_CTRL       = 32'h0000_0000; //mode
+    localparam logic [31:0] ADDR_STATUS     = 32'h0000_0004; //busy or done
+    localparam logic [31:0] ADDR_DATA       = 32'h0000_0008; // ip or op data
+    localparam logic [31:0] ADDR_ID         = 32'h0000_000C; // peripheral id
+    localparam logic [31:0] ADDR_INT_STATUS = 32'h0000_0010; // interrupt status
+    localparam logic [31:0] ADDR_INT_EN     = 32'h0000_0014; // interrruput enable
+    localparam logic [31:0] ADDR_ERR_ADDR   = 32'h0000_0018; // invalid addr
+    localparam logic [31:0] ID_VALUE        = 32'h0000_AB01; 
 
     logic        ctrl_en;
     logic [1:0]  ctrl_mode;
